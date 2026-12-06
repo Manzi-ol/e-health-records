@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Clinic dashboard</h1><p class="muted">Records for {{ today }}.</p>
+<div class="stats">
+<div class="stat"><span>Patients</span><strong>{{ patients }}</strong></div>
+<div class="stat"><span>Clinicians</span><strong>{{ clinicians }}</strong></div>
+<div class="stat"><span>Visits</span><strong>{{ visits }}</strong></div>
+<div class="stat"><span>Prescriptions</span><strong>{{ prescriptions }}</strong></div>
+</div>
+<div class="card"><div class="head"><h2>Recent visits</h2><a class="btn primary" href="/visits/new/">New visit</a></div>
+<table><thead><tr><th>Date</th><th>Patient</th><th>Clinician</th><th>Diagnosis</th></tr></thead><tbody>
+{% for visit in recent %}<tr><td>{{ visit.date }}</td><td><a href="/patients/{{ visit.patient.pk }}/">{{ visit.patient.name }}</a></td>
+<td>{{ visit.clinician.name }}</td><td>{{ visit.diagnosis|default:"-" }}</td></tr>
+{% empty %}<tr><td colspan="4">No visits yet. Run <code>python manage.py seed</code>.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

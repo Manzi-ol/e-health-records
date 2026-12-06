@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="head"><div><h1>{{ patient.name }}</h1><p class="muted">Born {{ patient.dob|default:"-" }} - {{ patient.blood_type|default:"-" }} - {{ patient.district|default:"-" }}</p></div>
+<a class="btn primary" href="/visits/new/?patient={{ patient.pk }}">New visit</a></div>
+{% for visit in visits %}
+<div class="card"><div class="head"><div><h2>{{ visit.date }} - {{ visit.reason }}</h2>
+<p class="muted">{{ visit.clinician.name }} - {{ visit.diagnosis|default:"No diagnosis recorded" }}</p></div>
+<a class="btn" href="/prescriptions/new/?visit={{ visit.pk }}">Prescribe</a></div>
+{% if visit.notes %}<p>{{ visit.notes }}</p>{% endif %}
+{% if visit.prescriptions.all %}<table><thead><tr><th>Drug</th><th>Dosage</th><th>Days</th></tr></thead><tbody>
+{% for item in visit.prescriptions.all %}<tr><td>{{ item.drug }}</td><td>{{ item.dosage }}</td><td>{{ item.duration_days }}</td></tr>{% endfor %}
+</tbody></table>{% else %}<p class="muted">No prescriptions for this visit.</p>{% endif %}</div>
+{% empty %}<div class="card"><p class="muted">No visits yet.</p></div>{% endfor %}
+{% endblock %}
